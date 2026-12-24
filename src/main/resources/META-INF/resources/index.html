@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shape the Wind</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Shape the Wind</h1>
+  <p>Draw anything. A neural network sees the wind around it at once, and can bend it into something the wind likes.</p>
+</header>
+<main id="tunnel">
+  <canvas id="stage" aria-label="A wind tunnel; the wind comes from the left. Draw in it."></canvas>
+  <div id="gauge">
+    <span id="label">Drag</span><b id="drag">0.00</b><span id="saved"></span>
+    <dl><dt>network</dt><dd id="guess">–</dd><dt>real air</dt><dd id="real">–</dd></dl>
+  </div>
+  <div id="chart" hidden><canvas width="600" height="260"></canvas><span><i class="line"></i>network's guess <i class="dot"></i>measured in the real air</span></div>
+  <p id="mode"></p>
+  <p id="hint">Starting the wind</p>
+  <div class="code" id="panel" hidden>
+    <div class="tabs" role="tablist"><button role="tab" data-tab="sculptor" aria-selected="true">Changing the shape</button><button role="tab" data-tab="guess" aria-selected="false">The network</button><button role="tab" data-tab="air" aria-selected="false">The real air, on the GPU</button></div>
+    <pre id="code" tabindex="0"></pre>
+  </div>
+</main>
+<nav>
+  <button id="better">Less drag</button>
+  <div class="tools" id="shapes"></div>
+  <div class="tools"><button data-tool="draw" aria-pressed="true">Draw</button><button data-tool="erase" aria-pressed="false">Erase</button><button data-tool="lock" aria-pressed="false" title="Paint what may not change">Keep this part</button><button id="clear">Clear</button></div>
+  <div class="tools"><button data-look="0" aria-pressed="false">Network</button><button data-look="1" aria-pressed="false">Real air</button><button data-look="2" aria-pressed="true">First one, then the other</button></div>
+  <button id="show" aria-pressed="false">Show the code</button>
+</nav>
+<div id="server" class="server"><b id="server-name">Quarkus</b><span id="server-facts">connecting</span><span id="speed"></span></div>
+<footer>A flat world: the air moves in two dimensions, and slowly for its thickness (Reynolds number of about a thousand at most). Shapes that win here are not finished cars. Drag is the push of the wind divided by the size of the shape.</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

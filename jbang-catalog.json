@@ -1,0 +1,10 @@
+{
+  "catalogs": {},
+  "aliases": {
+    "wind": {
+      "script-ref": "ShapeTheWind.java",
+      "description": "Draw anything, and a neural network sees the wind around it and bends it into something the wind likes. Java on the GPU: Quarkus, jitNN, TornadoVM"
+    }
+  },
+  "templates": {}
+}
