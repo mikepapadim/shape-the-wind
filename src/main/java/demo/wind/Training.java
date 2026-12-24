@@ -200,10 +200,10 @@ final class Training {
 
     /** In half precision: half the size, and no visible difference. */
     private static void save(float[][] average, List<Tensor> weights, Path file) throws IOException {
+        var values = average == null ? blend(null, weights, 0) : average; // all of them before the first new tensor, which may take over a buffer
         var state = new StateDict();
         for (int i = 0; i < weights.size(); i++) {
-            float[] values = average == null ? weights.get(i).toFloatArray() : average[i];
-            state.put("weights." + i, Tensor.of(values.clone(), weights.get(i).shape().dims()).half());
+            state.put("weights." + i, Tensor.of(values[i].clone(), weights.get(i).shape().dims()).half());
         }
         state.save(file);
     }
